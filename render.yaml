@@ -4,6 +4,7 @@ services:
     name: stuck-in-the-midwest
     runtime: node
     plan: free
+    region: ohio
     buildCommand: npm ci --omit=dev
     startCommand: node server/index.js
     healthCheckPath: /health

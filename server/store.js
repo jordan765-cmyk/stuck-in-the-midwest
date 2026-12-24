@@ -23,7 +23,8 @@ class PgStore {
   kind = 'postgres';
   static async open(url) {
     const { default: pg } = await import('pg'); const s = new PgStore();
-    s.db = new pg.Pool({ connectionString: url, max: 5, ...(process.env.PG_CA ? { ssl: { ca: process.env.PG_CA } } : {}) }); s.db.on('error', (e) => console.error('database', e.message));
+    s.db = new pg.Pool({ connectionString: url, max: 5, ...(process.env.PG_CA ? { ssl: { ca: process.env.PG_CA } } : /\.supabase\.(com|co)[:/]/.test(url) && !/[?&]ssl/.test(url) ? { ssl: { rejectUnauthorized: false } } : {}) }); // Supabase signs with its own CA: encrypt always, and set PG_CA to verify it too
+    s.db.on('error', (e) => console.error('database', e.message));
     // Row level security with no policies: only this server (the table owner) can touch these tables, even on Supabase.
     await s.db.query(`create table if not exists svh_players (id text primary key, name text not null, pass text not null, tokens jsonb not null default '[]', data jsonb not null, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
       create unique index if not exists svh_players_name on svh_players (lower(name));

@@ -1,0 +1,16 @@
+# One-click hosting on render.com: New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: stuck-in-the-midwest
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL # your Postgres connection string; Render asks for it
+        sync: false

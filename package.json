@@ -1,0 +1,22 @@
+{
+  "name": "stuck-in-the-midwest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test --test-force-exit test/*.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/lilita-one": "^5.3.1",
+    "three": "^0.169.0"
+  }
+}

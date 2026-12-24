@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Stuck In the Midwest</title>
+<meta name="claude:search" content="Stuck In the Midwest: a comic 3D online role-playing game (MMORPG) for the browser. Farmers against Big Business. Start in a small town and fight your way to the big city, or start in the city and take over the Midwest. Pick a character such as a farmer, businesswoman, emo guy or biker granny, chain four attacks with good timing, follow a story told by text message, start a clan, fight in city arenas, and climb more than 100 all-time leaderboards led by Total XP. Bright low-poly world, in the vein of classic MMOs.">
+<meta name="theme-color" content="#2b1a38"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="title">
+<canvas id="gl"></canvas><div id="tags" aria-hidden="true"></div>
+<div id="hud" hidden>
+  <button id="meF" aria-label="Your character and stats"><img alt=""><span class="fr"><b class="nm"></b><i class="bar hp"><u></u><em></em></i><i class="bar en"><u></u></i><i class="bar xp"><u></u></i></span></button>
+  <div id="tgF" hidden><span class="fr"><b class="nm"></b><i class="bar hp"><u></u><em></em></i></span></div>
+  <div id="side"><button id="map" aria-label="Open map"><canvas width="132" height="132"></canvas><span></span></button><nav><button data-p="ranks" title="Leaderboards (Y)">Ranks</button><button data-p="log" title="Phone and quests (L)">Phone</button><button data-p="bag" title="Bag (B)">Bag</button><button data-p="skills" title="Skills and stats (C)">Skills</button><button data-p="clan" title="Clan (G)">Clan</button><button data-p="more" title="Pause menu (Esc)">Menu</button></nav></div>
+  <button id="quest" aria-label="Quests"></button><div id="thr" hidden></div>
+  <div id="toast" role="status"></div><div id="crown" hidden></div><div id="zone"><b></b><span></span></div><div id="feed"></div>
+  <div id="chat"><div id="log"></div><form id="say"><button type="button" id="chT">All</button><input id="chI" maxlength="140" placeholder="Say something" autocomplete="off" enterkeyhint="send"><button>Send</button></form></div><button id="chB" aria-label="Chat">Chat</button>
+  <div id="stick"><i></i></div><div id="gath" hidden><u></u><b></b></div><div id="beat" hidden><b></b><i><s></s><u></u></i><p><em></em><em></em><em></em><em></em><em></em></p></div><div id="abs"></div><button id="jump">Jump</button>
+  <div id="dead" hidden><h2>You got flattened</h2><p></p></div>
+</div>
+<div id="panel" hidden role="dialog" aria-modal="true"><header><h2></h2><button id="x" aria-label="Close">&times;</button></header><div id="pb"></div></div>
+<main id="title"></main>
+<noscript>This game needs JavaScript.</noscript>
+<script src="config.js"></script><script type="module" src="js/main.js"></script>
+</body>
+</html>
